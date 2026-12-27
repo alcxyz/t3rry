@@ -96,6 +96,20 @@ To cut a release:
    [AUR](https://aur.archlinux.org/packages/t3rry-bin) package (`t3rry-bin`)
 5. Bump `dev` to the next development version like `0.1.1-dev`
 
+### Incomplete releases
+
+If publishing fails after CI has pushed the tag, rerun the failed Release job:
+
+- If the GitHub release is not public yet, the rerun deletes the draft the
+  failed run left behind and publishes the same version. A rerun uses the
+  original commit, so if the fix needs a new commit, release the next patch
+  version instead and add the unpublished version's changes to its release notes
+- If it is public but the Homebrew cask or AUR package lacks the version, the
+  rerun fails and names what is missing. Fix the cause on `dev` and release the
+  next patch version, which publishes every channel again
+
+Never move the tag or replace published files.
+
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
